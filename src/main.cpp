@@ -298,13 +298,14 @@ int main(int argc, char** argv) {
 
     if (!shotPath.empty()) {
         world.rush = false; world.demand = 110; world.setAlgo((Algo)shotAlgo);
+        world.setAlgo((Algo)shotAlgo);
         for (float t = 0; t < shotSim; t += 0.05f) world.step(0.05f);
         if (shotHour >= 0) world.hour = shotHour;
         tab = shotTab; pathMode = shotPaths; showW = shotWeights; if (shotNoHeat) heat = false;
         if (shotSelect) {
             int best = -1;
             for (auto& e : world.edges) for (auto& c : e->cars)
-                if (c->v > 3.f && (int)(c->route.size() - c->ri) > best && c->pos > 20.f) { best = (int)(c->route.size() - c->ri); selId = c->id; }
+                if (c->v > 3.f && (int)(c->route.size() - c->ri) > best && c->pos > 20.f && (shotZoom <= 1.f || (!c->e->from->stub && !c->e->to->stub))) { best = (int)(c->route.size() - c->ri); selId = c->id; }
         }
     }
     bool shotFramed = shotPath.empty();
@@ -422,7 +423,7 @@ int main(int argc, char** argv) {
         }
         {   // re-pick every frame: hovered cars can finish their trip (and be destroyed) between mouse moves
             sf::Vector2i m = sf::Mouse::getPosition(win);
-            if (win.hasFocus() && !dragging && m.x >= 0 && m.y >= 0 && m.x < (int)vwPx() && m.y < (int)win.getSize().y)
+            if (shotPath.empty() && win.hasFocus() && !dragging && m.x >= 0 && m.y >= 0 && m.x < (int)vwPx() && m.y < (int)win.getSize().y)
                 hover = pick(world, win.mapPixelToCoords(m, worldView));
             else hover = {};
         }
