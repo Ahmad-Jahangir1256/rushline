@@ -444,7 +444,7 @@ int main(int argc, char** argv) {
         const float nf = nightness(world.hour);
         const float W = (float)win.getSize().x, H = (float)win.getSize().y, VW = W - PANEL_W;
         const float upp = worldView.getSize().x / VW;                       // world units per screen pixel
-        win.clear(nf > .5f ? sf::Color(8, 11, 20) : sf::Color(13, 17, 25));
+        win.clear(nf > .5f ? sf::Color(30, 41, 59) : sf::Color(238, 242, 246));
         win.setView(worldView);
 
         sf::VertexArray va(sf::Quads), vaPav(sf::Quads), vaGrass(sf::Quads), shadowVa(sf::Quads), win_va(sf::Quads);
@@ -456,7 +456,7 @@ int main(int argc, char** argv) {
             float bx = c * S + ROADW / 2 + 1, by = r * S + ROADW / 2 + 1, bs = S - ROADW - 2;
             rect(blk.park ? vaGrass : vaPav, bx, by, bs, bs, sf::Color::White);
             for (const Bld& b : blk.blds) {
-                rect(shadowVa, b.x + b.hgt * .22f, b.y + b.hgt * .3f, b.w, b.w, rgba(0, 0, 0, 105));
+                rect(shadowVa, b.x + b.hgt * .22f, b.y + b.hgt * .3f, b.w, b.w, rgba(15, 23, 42, 34));
                 if (nf > .05f) for (size_t k = 0; k < 5 && k < b.win.size(); k++)
                     rect(win_va, b.x + 3 + (b.w - 8) * (k % 2), b.y + 3 + (b.w - 8) * ((k / 2) % 2), 2.2f, 2.2f, rgba(255, 214, 130, nf * 230));
             }
@@ -471,13 +471,13 @@ int main(int argc, char** argv) {
             for (const Bld& b : blk.blds) {
                 spr.setTexture(assets.roof[b.type], true); spr.setOrigin(0, 0); spr.setRotation(0);
                 spr.setPosition(b.x, b.y); spr.setScale(b.w / 192.f, b.w / 192.f);
-                spr.setColor(hsl(b.hue, .12f, .58f + b.hgt / 45.f)); win.draw(spr);
+                spr.setColor(hsl(b.hue, .10f, .72f + b.hgt / 60.f)); win.draw(spr);
             }
             for (const Tree& t : blk.trees) {
-                drawDisc(t.x + 1.2f, t.y + 1.6f, t.r * 1.15f, rgba(0, 0, 0, 80));
+                drawDisc(t.x + 1.2f, t.y + 1.6f, t.r * 1.15f, rgba(15, 23, 42, 30));
                 spr.setTexture(assets.tree[t.type], true); spr.setOrigin(80, 80); spr.setRotation(t.k * 360.f);
                 spr.setPosition(t.x, t.y); float k2 = t.r * 2.7f / 160.f; spr.setScale(k2, k2);
-                spr.setColor(rgba(190 + (int)(t.k * 65), 205 + (int)(t.k * 50), 190 + (int)(t.k * 65), 255)); win.draw(spr);
+                spr.setColor(rgba(210 + (int)(t.k * 45), 220 + (int)(t.k * 35), 210 + (int)(t.k * 45), 255)); win.draw(spr);
             }
         }
         spr.setRotation(0); spr.setColor(sf::Color::White);
@@ -485,9 +485,9 @@ int main(int argc, char** argv) {
 
         // roads
         va.clear();
-        for (auto& r : world.roads) quad(va, {r->a->x, r->a->y}, {r->b->x, r->b->y}, ROADW + 2.4f, rgba(0, 0, 0, 90));
+        for (auto& r : world.roads) quad(va, {r->a->x, r->a->y}, {r->b->x, r->b->y}, ROADW + 2.4f, rgba(15, 23, 42, 34));
         win.draw(va); va.clear();
-        sf::Color asphalt = nf > .5f ? sf::Color(175, 180, 200) : sf::Color::White;
+        sf::Color asphalt = nf > .5f ? sf::Color(125, 134, 152) : sf::Color::White;
         g_tex = 12.8f;
         for (auto& r : world.roads) quad(va, {r->a->x, r->a->y}, {r->b->x, r->b->y}, ROADW, asphalt);
         for (auto& n : world.nodes) if (!n->stub) rect(va, n->x - ROADW / 2, n->y - ROADW / 2, ROADW, ROADW, asphalt);
@@ -499,22 +499,22 @@ int main(int argc, char** argv) {
             float sa = r->a->stub ? 0 : ROADW / 2, sb = r->b->stub ? 0 : ROADW / 2;
             for (int k : {-1, 1})
                 quad(va, {r->a->x + e->dx * sa + nx * k, r->a->y + e->dy * sa + ny * k},
-                         {r->b->x - e->dx * sb + nx * k, r->b->y - e->dy * sb + ny * k}, .35f, rgba(255, 255, 255, 36));
+                         {r->b->x - e->dx * sb + nx * k, r->b->y - e->dy * sb + ny * k}, .35f, rgba(255, 255, 255, 95));
             float ca = r->a->stub ? 0 : ROADW / 2 + 3, cb = r->b->stub ? 0 : ROADW / 2 + 3;
-            dashed(va, {r->a->x + e->dx * ca, r->a->y + e->dy * ca}, {r->b->x - e->dx * cb, r->b->y - e->dy * cb}, .4f, rgba(255, 196, 60, 140), 4, 3);
+            dashed(va, {r->a->x + e->dx * ca, r->a->y + e->dy * ca}, {r->b->x - e->dx * cb, r->b->y - e->dy * cb}, .4f, rgba(241, 245, 249, 175), 4, 3);
         }
         for (auto& n : world.nodes) if (!n->stub) for (const Edge* e : n->in) {
             sf::Vector2f c(n->x - e->dx * (ROADW / 2 + 2.2f), n->y - e->dy * (ROADW / 2 + 2.2f));
             sf::Vector2f side(-e->dy * ROADW / 2, e->dx * ROADW / 2);
-            dashed(va, c - side, c + side, .7f, rgba(255, 255, 255, 56), .8f, .8f);
+            dashed(va, c - side, c + side, .7f, rgba(255, 255, 255, 95), .8f, .8f);
             sf::Vector2f s(n->x - e->dx * (ROADW / 2 + .2f), n->y - e->dy * (ROADW / 2 + .2f));
-            quad(va, s + sf::Vector2f(-e->dy, e->dx) * .3f, s + sf::Vector2f(-e->dy, e->dx) * (ROADW / 2 - .6f), .45f, rgba(255, 255, 255, 128));
+            quad(va, s + sf::Vector2f(-e->dy, e->dx) * .3f, s + sf::Vector2f(-e->dy, e->dx) * (ROADW / 2 - .6f), .45f, rgba(255, 255, 255, 165));
         }
         win.draw(va);
 
         if (nf > 0) {
             sf::RectangleShape t({(world.cols - 1) * S + STUB * 2 + 80, (world.rows - 1) * S + STUB * 2 + 80});
-            t.setPosition(-STUB - 40, -STUB - 40); t.setFillColor(rgba(6, 10, 38, 107 * nf)); win.draw(t);
+            t.setPosition(-STUB - 40, -STUB - 40); t.setFillColor(rgba(15, 23, 42, 125 * nf)); win.draw(t);
         }
 
         if (heat) {
@@ -523,16 +523,16 @@ int main(int argc, char** argv) {
                 if (e->cars.empty() && e->avg > .97f) continue;
                 float q = clamp01((e->avg - .15f) / .65f);
                 sf::Vector2f a = sv(carXY(e.get(), 0)), b = sv(carXY(e.get(), e->len));
-                quad(va, a, b, 8.5f, hsl(q * 125, .9f, .55f, 26));
-                quad(va, a, b, 3.4f, hsl(q * 125, .9f, .55f, 80));
+                quad(va, a, b, 7.5f, hsl(q * 125, .62f, .46f, 34));
+                quad(va, a, b, 3.2f, hsl(q * 125, .68f, .44f, 105));
             }
             win.draw(va);
         }
 
         for (auto& r : world.roads) if (r->closed) {
             va.clear();
-            quad(va, {r->a->x, r->a->y}, {r->b->x, r->b->y}, ROADW, rgba(239, 71, 111, 70));
-            dashed(va, {r->a->x, r->a->y}, {r->b->x, r->b->y}, 1.f, rgba(239, 71, 111, 230), 2, 2);
+            quad(va, {r->a->x, r->a->y}, {r->b->x, r->b->y}, ROADW, rgba(200, 30, 58, 70));
+            dashed(va, {r->a->x, r->a->y}, {r->b->x, r->b->y}, 1.f, rgba(200, 30, 58, 220), 2, 2);
             win.draw(va);
             float mx = (r->a->x + r->b->x) / 2, my = (r->a->y + r->b->y) / 2;
             const Edge* e0 = r->edges[0];
@@ -541,7 +541,7 @@ int main(int argc, char** argv) {
             win.draw(spr); spr.setRotation(0);
         }
         if (hover.any) {
-            va.clear(); quad(va, {hover.any->a->x, hover.any->a->y}, {hover.any->b->x, hover.any->b->y}, ROADW + 3, rgba(255, 184, 48, 50));
+            va.clear(); quad(va, {hover.any->a->x, hover.any->a->y}, {hover.any->b->x, hover.any->b->y}, ROADW + 3, rgba(37, 88, 184, 55));
             win.draw(va);
         }
 
@@ -556,9 +556,9 @@ int main(int argc, char** argv) {
                 const Car& c = *pc.c; bool sel = c.id == selId;
                 if (pathMode == 1 && !sel) continue;
                 float off = ((c.id % 5) - 2) * 0.45f;
-                float am = sel ? 1.f : (selId ? 0.28f : 0.7f);
-                sf::Color col = hsl(c.pathHue, .95f, .5f, 255 * am), cas = rgba(8, 10, 16, 190 * am);
-                float wCore = sel ? 1.8f : 0.95f, wCase = sel ? 3.2f : 1.8f;
+                float am = sel ? 1.f : (selId ? 0.30f : 0.78f);
+                sf::Color col = hsl(c.pathHue, .74f, .45f, 255 * am), cas = rgba(255, 255, 255, 220 * am);
+                float wCore = sel ? 1.8f : 1.0f, wCase = sel ? 3.2f : 1.9f;
                 pts.clear(); pts.push_back({pc.p.x, pc.p.y});
                 for (size_t i = c.ri; i < c.route.size(); i++) {
                     const Edge* re = c.route[i];
@@ -567,21 +567,21 @@ int main(int argc, char** argv) {
                 }
                 for (size_t k = 0; k + 1 < pts.size(); k++) { quad(caseVa, pts[k], pts[k + 1], wCase, cas); quad(coreVa, pts[k], pts[k + 1], wCore, col); }
                 if (sel) {   // already-driven part, dotted
-                    for (const Edge* de : c.done) dashed(trailVa, lanePt(de, 0, off), lanePt(de, de->len, off), 1.1f, hsl(c.pathHue, .95f, .5f, 150), 2.2f, 2.2f);
-                    dashed(trailVa, lanePt(c.e, 0, off), pts[0], 1.1f, hsl(c.pathHue, .95f, .5f, 150), 2.2f, 2.2f);
+                    for (const Edge* de : c.done) dashed(trailVa, lanePt(de, 0, off), lanePt(de, de->len, off), 1.1f, hsl(c.pathHue, .72f, .45f, 165), 2.2f, 2.2f);
+                    dashed(trailVa, lanePt(c.e, 0, off), pts[0], 1.1f, hsl(c.pathHue, .72f, .45f, 165), 2.2f, 2.2f);
                 }
             }
             win.draw(caseVa); win.draw(trailVa); win.draw(coreVa);
             for (auto& pc : poses) {            // start ring + destination diamond
                 const Car& c = *pc.c; bool sel = c.id == selId;
                 if (pathMode == 1 && !sel) continue;
-                float am = sel ? 1.f : (selId ? 0.35f : 0.8f);
-                sf::Color col = hsl(c.pathHue, .95f, .5f, 255 * am);
+                float am = sel ? 1.f : (selId ? 0.38f : 0.85f);
+                sf::Color col = hsl(c.pathHue, .74f, .45f, 255 * am);
                 float rr = sel ? 3.4f : 2.2f;
-                ring(c.origin->x, c.origin->y, rr + .5f, 1.5f, rgba(8, 10, 16, 200 * am), 24);
+                ring(c.origin->x, c.origin->y, rr + .5f, 1.5f, rgba(255, 255, 255, 220 * am), 24);
                 ring(c.origin->x, c.origin->y, rr, 1.0f, col, 24);
                 circ.setPointCount(4); circ.setRadius(rr + .6f); circ.setOrigin(rr + .6f, rr + .6f); circ.setPosition(c.dest->x, c.dest->y);
-                circ.setFillColor(col); circ.setOutlineThickness(.7f); circ.setOutlineColor(rgba(255, 255, 255, 230 * am)); win.draw(circ);
+                circ.setFillColor(col); circ.setOutlineThickness(.7f); circ.setOutlineColor(rgba(15, 23, 42, 200 * am)); win.draw(circ);
                 circ.setOutlineThickness(0);
             }
         }
@@ -593,7 +593,7 @@ int main(int argc, char** argv) {
             spr.setPosition(pc.p.x + ox, pc.p.y + oy); spr.setRotation(pc.p.ang * 180 / PI);
             spr.setColor(col); win.draw(spr);
         };
-        for (auto& pc : poses) place(assets.carBody[pc.c->type], pc, rgba(0, 0, 0, 95), .6f, .9f);
+        for (auto& pc : poses) place(assets.carBody[pc.c->type], pc, rgba(15, 23, 42, 55), .6f, .9f);
         for (auto& pc : poses) {
             place(assets.carUnder[pc.c->type], pc, sf::Color::White);
             place(assets.carBody[pc.c->type], pc, sf::Color(pc.c->r, pc.c->g, pc.c->b));
@@ -612,30 +612,30 @@ int main(int argc, char** argv) {
                 beam[3] = sf::Vertex({x0, -.7f}, near_); beam[4] = sf::Vertex({x1, 5.f}, far_); beam[5] = sf::Vertex({x0, .7f}, near_);
                 win.draw(beam, st);
             }
-            if (brk) drawDisc(-CARL / 2 - .3f, 0, 2.2f, rgba(255, 40, 70, 115), st);
+            if (brk) drawDisc(-CARL / 2 - .3f, 0, 1.9f, rgba(220, 38, 38, 105), st);
         }
         if (selCar) {
             Pose ps = carPose(*selCar);
             float pulse = 0.5f + 0.5f * std::sin(world.simT * 5.f);
-            ring(ps.x, ps.y, 4.6f + pulse * .8f, .7f, rgba(255, 255, 255, 235));
-            ring(ps.x, ps.y, 5.6f + pulse * .8f, .4f, rgba(255, 255, 255, 110));
+            ring(ps.x, ps.y, 4.6f + pulse * .8f, .8f, rgba(37, 88, 184, 235));
+            ring(ps.x, ps.y, 5.6f + pulse * .8f, .5f, rgba(255, 255, 255, 210));
         }
 
         // ---- traffic signals ----
         for (auto& n : world.nodes) {
             if (n->stub) continue;
-            if (n->mode == Mode::Adaptive) ring(n->x, n->y, ROADW / 2 + 3, .5f, rgba(255, 184, 48, 150), 40);
-            if (hover.node == n.get()) ring(n->x, n->y, ROADW / 2 + 5, .8f, sf::Color::White, 40);
+            if (n->mode == Mode::Adaptive) ring(n->x, n->y, ROADW / 2 + 3, .6f, rgba(37, 88, 184, 170), 40);
+            if (hover.node == n.get()) ring(n->x, n->y, ROADW / 2 + 5, .9f, sf::Color(15, 23, 42), 40);
             for (const Edge* e : n->in) {
                 Light s = signalFor(e);
                 float px = n->x - e->dx * (ROADW / 2 + 1.2f) - e->dy * (ROADW / 2 + 1.1f);
                 float py = n->y - e->dy * (ROADW / 2 + 1.2f) + e->dx * (ROADW / 2 + 1.1f);
-                int R = s == Light::Green ? 82 : s == Light::Yellow ? 255 : 239, G = s == Light::Green ? 210 : s == Light::Yellow ? 183 : 71,
-                    B = s == Light::Green ? 115 : s == Light::Yellow ? 3 : 111;
+                int R = s == Light::Green ? 26 : s == Light::Yellow ? 217 : 208, G = s == Light::Green ? 148 : s == Light::Yellow ? 130 : 42,
+                    B = s == Light::Green ? 76 : s == Light::Yellow ? 12 : 66;
                 const sf::Texture& tx = s == Light::Green ? assets.sigG : s == Light::Yellow ? assets.sigY : assets.sigR;
                 spr.setTexture(tx, true); spr.setOrigin(24, 24); spr.setPosition(px, py); spr.setScale(3.4f / 48.f, 3.4f / 48.f); spr.setColor(sf::Color::White);
                 win.draw(spr);
-                drawDisc(px, py, 5.f, rgba(R, G, B, 70), sf::RenderStates(sf::BlendAdd));
+                if (nf > .2f) drawDisc(px, py, 4.6f, rgba(R, G, B, 55 * nf), sf::RenderStates(sf::BlendAdd));
             }
         }
 
@@ -657,29 +657,30 @@ int main(int argc, char** argv) {
                 const Edge* e = r->edges[k];
                 bool onSel = onSelRoute(e);
                 if (!showW && !onSel) continue;
-                if (r->closed) { if (showW) wtext("X", lanePt(e, e->len * .32f, 1.9f), 10, sf::Color(255, 120, 140), rgba(30, 10, 16, 230), rgba(239, 71, 111, 255)); continue; }
+                if (r->closed) { if (showW) wtext("X", lanePt(e, e->len * .32f, 1.9f), 10, sf::Color(200, 30, 58), rgba(255, 241, 242, 242), rgba(200, 30, 58, 255)); continue; }
                 float tot = world.edgeCost(e).total(), tr = e->len / VMAX;
                 float q = clamp01((tot / tr - 1.f) / 2.5f);
-                sf::Color edge = onSel ? hsl(selCar->pathHue, .95f, .55f) : rgba(60, 70, 90, 255);
-                wtext(std::to_string((int)std::lround(tot)), lanePt(e, e->len * .32f, 1.9f), onSel ? 12 : 10, hsl(120 * (1 - q), .85f, .68f), rgba(12, 15, 24, 235), edge);
+                sf::Color edge = onSel ? hsl(selCar->pathHue, .74f, .42f) : rgba(148, 163, 184, 225);
+                wtext(std::to_string((int)std::lround(tot)), lanePt(e, e->len * .32f, 1.9f), onSel ? 12 : 10, hsl(120 * (1 - q), .68f, .32f), rgba(255, 255, 255, 244), edge);
             }
         }
         if (selCar) {          // nodes the router expanded, in order: shows how differently each algorithm searches
             const auto& ex = selCar->explored;
             for (size_t i = 0; i < ex.size(); i++) {
                 const Node* n = world.nodes[ex[i]].get();
-                ring(n->x, n->y, 4.6f, 1.f, rgba(255, 255, 255, 190));
-                wtext(std::to_string(i + 1), {n->x, n->y - 9.f}, 10, sf::Color(255, 240, 160), rgba(12, 15, 24, 230), rgba(255, 240, 160, 200));
+                ring(n->x, n->y, 4.6f, 1.1f, rgba(37, 88, 184, 210));
+                wtext(std::to_string(i + 1), {n->x, n->y - 9.f}, 10, sf::Color(37, 88, 184), rgba(255, 255, 255, 245), rgba(37, 88, 184, 210));
             }
         }
 
         /* ================= UI (screen space) ================= */
-        // Visual system: warm charcoal + road-signal amber. Bold sans for labels, mono for every number.
+        // Visual system: light architectural slate-paper + locked cobalt accent. Bold sans for labels, mono for every number.
         win.setView(win.getDefaultView());
         sf::Vector2i mpx = sf::Mouse::getPosition(win);
         std::vector<Btn> nOverlay, nPanel;
-        const sf::Color INK(238, 234, 225), MUTE(160, 154, 143), FAINT(104, 100, 93), AMBER(255, 184, 48), SURF(33, 32, 30),
-                        BASE(22, 22, 24), LINE(62, 60, 55), ONAMBER(34, 24, 6), OFFTRACK(74, 72, 67);
+        const sf::Color INK(15, 23, 42), MUTE(71, 85, 105), FAINT(148, 163, 184), ACCENT(37, 88, 184), SURF(244, 246, 249),
+                        BASE(255, 255, 255), LINE(216, 222, 230), ONACCENT(255, 255, 255), OFFTRACK(203, 213, 225);
+        const sf::Color BODYTXT(51, 65, 85), HOVBG(241, 245, 249), ACCENTSOFT(239, 244, 251);
         enum Face { Body, Bold, Mono, MonoB };
         auto fontOf = [&](Face f) -> sf::Font& { return f == Body ? font : f == Bold ? fontB : f == Mono ? fontM : fontMB; };
         auto text = [&](const std::string& s, float x, float y, unsigned size, sf::Color col, Face f = Body) {
@@ -698,44 +699,44 @@ int main(int argc, char** argv) {
 
         // ---------- reusable controls ----------
         auto keycap = [&](const std::string& k, float xr, float y) {
-            float w = textW(k, 10, Mono) + 10; frame(xr - w, y, w, 17, LINE, BASE); text(k, xr - w + 5, y + 2, 10, MUTE, Mono);
+            float w = textW(k, 10, Mono) + 10; frame(xr - w, y, w, 17, LINE, SURF); text(k, xr - w + 5, y + 2, 10, MUTE, Mono);
         };
         auto heading = [&](const std::string& t, float& y, float x, float w, const char* key = nullptr) {
             text(t, x, y, 14, INK, Bold); if (key) keycap(key, x + w, y + 1); y += 28;
         };
         auto toggle = [&](const std::string& label, bool on, std::function<void()> fn, float x, float y, float w) {
             sf::FloatRect r(x - 4, y, w + 8, 30); bool hv = hovered(r, false);
-            text(label, x, y + 6, 13, hv ? INK : sf::Color(214, 210, 200));
+            text(label, x, y + 6, 13, hv ? INK : BODYTXT);
             float sx = x + w - 34, sy = y + 6;
-            fill(sx + 9, sy, 16, 18, on ? AMBER : OFFTRACK); drawDisc(sx + 9, sy + 9, 9, on ? AMBER : OFFTRACK); drawDisc(sx + 25, sy + 9, 9, on ? AMBER : OFFTRACK);
-            drawDisc(on ? sx + 25 : sx + 9, sy + 9, 6.5f, on ? ONAMBER : INK);
+            fill(sx + 9, sy, 16, 18, on ? ACCENT : OFFTRACK); drawDisc(sx + 9, sy + 9, 9, on ? ACCENT : OFFTRACK); drawDisc(sx + 25, sy + 9, 9, on ? ACCENT : OFFTRACK);
+            drawDisc(on ? sx + 25 : sx + 9, sy + 9, 6.5f, BASE);
             reg(false, r, fn);
         };
         auto segmented = [&](const std::vector<std::string>& opts, int sel, float x, float y, float w, std::function<void(int)> fn, bool ov = false) {
-            float cwd = w / opts.size(); frame(x, y, w, 30, LINE, BASE);
+            float cwd = w / opts.size(); frame(x, y, w, 30, LINE, SURF);
             for (size_t i = 0; i < opts.size(); i++) {
                 float cx = x + i * cwd; sf::FloatRect r(cx, y, cwd, 30); bool on = (int)i == sel, hv = hovered(r, ov);
-                if (on) fill(cx + 1, y + 1, cwd - (i + 1 == opts.size() ? 2 : 1), 28, AMBER); else if (hv) fill(cx + 1, y + 1, cwd - 1, 28, SURF);
+                if (on) fill(cx + 1, y + 1, cwd - (i + 1 == opts.size() ? 2 : 1), 28, ACCENT); else if (hv) fill(cx + 1, y + 1, cwd - 1, 28, HOVBG);
                 if (i) fill(cx, y + 4, 1, 22, LINE);
-                textC(opts[i], cx + cwd / 2, y + 8, 12, on ? ONAMBER : hv ? INK : MUTE, on ? Bold : Body);
+                textC(opts[i], cx + cwd / 2, y + 8, 12, on ? ONACCENT : hv ? INK : MUTE, on ? Bold : Body);
                 int idx = (int)i; reg(ov, r, [fn, idx] { fn(idx); });
             }
         };
         auto tbtn = [&](const std::string& label, float x, float y, float w, float h, bool active, std::function<void()> fn, bool enabled = true) {
             sf::FloatRect r(x, y, w, h); bool hv = enabled && hovered(r, false);
-            frame(x, y, w, h, active ? AMBER : hv ? sf::Color(120, 112, 96) : LINE, active ? sf::Color(60, 44, 10) : BASE);
-            textC(label, x + w / 2, y + (h - 15) / 2, 12, !enabled ? FAINT : active ? AMBER : hv ? INK : sf::Color(205, 200, 190), Body);
+            frame(x, y, w, h, active ? ACCENT : hv ? MUTE : LINE, active ? ACCENTSOFT : BASE);
+            textC(label, x + w / 2, y + (h - 15) / 2, 12, !enabled ? FAINT : active ? ACCENT : hv ? INK : BODYTXT, active ? Bold : Body);
             if (enabled) reg(false, r, fn);
         };
         auto stepper = [&](const std::string& label, const std::string& val, std::function<void()> minus, std::function<void()> plus, float x, float y, float w) {
-            text(label, x, y + 5, 13, sf::Color(214, 210, 200));
+            text(label, x, y + 5, 13, BODYTXT);
             float bx = x + w - 108;
             tbtn("-", bx, y, 28, 28, false, minus); textC(val, bx + 54, y + 6, 13, INK, MonoB); tbtn("+", x + w - 28, y, 28, 28, false, plus);
         };
         auto slider = [&](const std::string& label, const std::string& val, float t, float x, float y, float w, std::function<void(float)> setT) {
-            text(label, x, y, 13, sf::Color(214, 210, 200)); textR(val, x + w, y, 13, AMBER, MonoB);
-            fill(x, y + 28, w, 4, OFFTRACK); fill(x, y + 28, w * t, 4, AMBER);
-            drawDisc(x + w * t, y + 30, 8, AMBER); drawDisc(x + w * t, y + 30, 5, BASE);
+            text(label, x, y, 13, BODYTXT); textR(val, x + w, y, 13, ACCENT, MonoB);
+            fill(x, y + 28, w, 4, OFFTRACK); fill(x, y + 28, w * t, 4, ACCENT);
+            drawDisc(x + w * t, y + 30, 8, ACCENT); drawDisc(x + w * t, y + 30, 5, BASE);
             reg(false, sf::FloatRect(x - 10, y + 16, w + 20, 28), {}, [=](float px) { setT(clamp01((px - x) / w)); });
         };
         auto vline = [&](float x0, float y0, float x1, float y1, float w, sf::Color c) { sf::VertexArray v(sf::Quads); quad(v, {x0, y0}, {x1, y1}, w, c); win.draw(v); };
@@ -747,40 +748,40 @@ int main(int argc, char** argv) {
             float ms = mmW / (bx1 - bx0), mx0 = VW - mmW - 14, my0 = 14;
             auto M = [&](float wx, float wy) { return sf::Vector2f(mx0 + (wx - bx0) * ms, my0 + (wy - by0) * ms); };
             if (showMap) {
-                frame(mx0 - 8, my0 - 8, mmW + 16, mmH + 16, LINE, sf::Color(22, 22, 24, 228));
+                frame(mx0 - 8, my0 - 8, mmW + 16, mmH + 16, LINE, sf::Color(255, 255, 255, 240));
                 sf::VertexArray mv(sf::Quads);
                 for (auto& r : world.roads) {
-                    sf::Color c = r->closed ? sf::Color(239, 71, 111) : hsl(clamp01((std::min(r->edges[0]->avg, r->edges[1]->avg) - .15f) / .65f) * 125, .75f, .48f, 235);
+                    sf::Color c = r->closed ? sf::Color(200, 30, 58) : hsl(clamp01((std::min(r->edges[0]->avg, r->edges[1]->avg) - .15f) / .65f) * 125, .62f, .42f, 235);
                     quad(mv, M(r->a->x, r->a->y), M(r->b->x, r->b->y), r->closable ? 2.4f : 1.5f, c);
                 }
                 for (auto& pc : poses) { sf::Vector2f p = M(pc.p.x, pc.p.y); rect(mv, p.x - 1.1f, p.y - 1.1f, 2.2f, 2.2f, sf::Color(pc.c->r, pc.c->g, pc.c->b)); }
                 win.draw(mv);
                 if (selCar) {
                     Pose ps = carPose(*selCar); sf::Vector2f p = M(ps.x, ps.y);
-                    ring(p.x, p.y, 4.5f, 1.2f, sf::Color::White, 16);
-                    sf::Vector2f d = M(selCar->dest->x, selCar->dest->y); ring(d.x, d.y, 3.f, 1.2f, hsl(selCar->pathHue, .95f, .55f), 4);
+                    ring(p.x, p.y, 4.5f, 1.4f, INK, 16);
+                    sf::Vector2f d = M(selCar->dest->x, selCar->dest->y); ring(d.x, d.y, 3.f, 1.4f, hsl(selCar->pathHue, .74f, .42f), 4);
                 }
                 sf::Vector2f c = worldView.getCenter(), sz = worldView.getSize();
                 sf::Vector2f a = M(c.x - sz.x / 2, c.y - sz.y / 2), b = M(c.x + sz.x / 2, c.y + sz.y / 2);
                 a.x = std::max(a.x, mx0); a.y = std::max(a.y, my0); b.x = std::min(b.x, mx0 + mmW); b.y = std::min(b.y, my0 + mmH);
                 sf::RectangleShape cam({std::max(2.f, b.x - a.x), std::max(2.f, b.y - a.y)}); cam.setPosition(a);
-                cam.setFillColor(sf::Color(255, 184, 48, 8)); cam.setOutlineThickness(1.2f); cam.setOutlineColor(AMBER); win.draw(cam);
+                cam.setFillColor(sf::Color(37, 88, 184, 18)); cam.setOutlineThickness(1.4f); cam.setOutlineColor(ACCENT); win.draw(cam);
             }
         }
 
         /* ---------- map controls: one joined group with drawn icons ---------- */
         {
             const float cell = 36, gw = 38; float gx = VW - 14 - gw, gy = H - 40 - cell * 6;
-            frame(gx, gy, gw, cell * 6, LINE, sf::Color(22, 22, 24, 235));
+            frame(gx, gy, gw, cell * 6, LINE, sf::Color(255, 255, 255, 242));
             struct Ic { int kind; bool on, enabled; std::function<void()> fn; };
             Ic ics[6] = {{0, false, true, [&] { zoomCenter(0.8f); }}, {1, false, true, [&] { zoomCenter(1.25f); }},
                          {2, false, true, [&] { fitView(); follow = false; }}, {3, follow, selId != 0, [&] { if (selId) follow = !follow; }},
                          {4, showMap, true, [&] { showMap = !showMap; }}, {5, showHelp, true, [&] { showHelp = !showHelp; }}};
             for (int i = 0; i < 6; i++) {
                 float cy = gy + i * cell; sf::FloatRect r(gx, cy, gw, cell); bool hv = hovered(r, true) && ics[i].enabled;
-                if (hv) fill(gx + 1, cy + 1, gw - 2, cell - 2, SURF);
+                if (hv) fill(gx + 1, cy + 1, gw - 2, cell - 2, HOVBG);
                 if (i) fill(gx + 6, cy, gw - 12, 1, LINE);
-                sf::Color c = !ics[i].enabled ? FAINT : ics[i].on ? AMBER : hv ? sf::Color::White : INK;
+                sf::Color c = !ics[i].enabled ? FAINT : ics[i].on ? ACCENT : hv ? INK : BODYTXT;
                 float mx = gx + gw / 2, my = cy + cell / 2;
                 switch (ics[i].kind) {
                     case 0: vline(mx - 6, my, mx + 6, my, 1.8f, c); vline(mx, my - 6, mx, my + 6, 1.8f, c); break;
@@ -808,7 +809,7 @@ int main(int argc, char** argv) {
                 }
                 if (hover.road) hint += hover.road->closed ? "      click to reopen" : "      click to close";
             }
-            fill(0, H - 28, VW, 28, sf::Color(22, 22, 24, 235)); fill(0, H - 28, VW, 1, LINE);
+            fill(0, H - 28, VW, 28, sf::Color(255, 255, 255, 242)); fill(0, H - 28, VW, 1, LINE);
             text(hint, 14, H - 22, 12, MUTE, Mono);
         }
         if (showHelp) {
@@ -816,11 +817,11 @@ int main(int argc, char** argv) {
             const char* what[] = {"zoom", "pan", "fit view", "follow selected car", "next routing algorithm", "path mode", "road weights", "minimap", "jam colours", "signal strategy",
                                   "demand", "speed", "pause", "rush hour", "re-routing", "reopen roads", "resize city", "reset city", "deselect / quit"};
             const int n = 19, rowsN = 10; float pw = 560, ph = rowsN * 22 + 74;
-            frame(14, 14, pw, ph, LINE, sf::Color(22, 22, 24, 242));
+            frame(14, 14, pw, ph, LINE, sf::Color(255, 255, 255, 246));
             text("Keyboard", 30, 26, 14, INK, Bold); keycap("F1", 14 + pw - 16, 28);
             for (int i = 0; i < n; i++) {
                 float cx = 30 + (i / rowsN) * 270, cy = 56 + (i % rowsN) * 22;
-                text(keys[i], cx, cy, 12, AMBER, MonoB); text(what[i], cx + 92, cy, 12, sf::Color(214, 210, 200));
+                text(keys[i], cx, cy, 12, ACCENT, MonoB); text(what[i], cx + 92, cy, 12, BODYTXT);
             }
             text("Mouse: click a car, road or junction  |  wheel zoom  |  right-drag pan", 30, 56 + rowsN * 22 + 4, 11, MUTE);
         }
@@ -837,10 +838,10 @@ int main(int argc, char** argv) {
             float y = 18;
 
             // header: brand mark (a signal head that shows network health), name, clock
-            fill(x, y, 18, 34, sf::Color(44, 42, 39));
+            fill(x, y, 18, 34, SURF);
             { int lit = st.cars < 6 ? 2 : st.avgKmh < 16 ? 0 : st.avgKmh < 27 ? 1 : 2;
-              sf::Color cs3[3] = {sf::Color(239, 71, 111), AMBER, sf::Color(82, 210, 115)};
-              for (int i = 0; i < 3; i++) { sf::Color c = cs3[i]; if (i != lit) c = sf::Color(c.r / 4, c.g / 4, c.b / 4); drawDisc(x + 9, y + 7 + i * 10, 3.6f, c); } }
+              sf::Color cs3[3] = {sf::Color(208, 42, 66), sf::Color(217, 130, 12), sf::Color(26, 148, 76)};
+              for (int i = 0; i < 3; i++) { sf::Color c = cs3[i]; if (i != lit) c = sf::Color(210, 216, 224); drawDisc(x + 9, y + 7 + i * 10, 3.6f, c); } }
             text("Rushline", x + 28, y + 3, 22, INK, Bold);
             int hh = (int)world.hour, mm = (int)((world.hour - hh) * 60); float hr = world.hour;
             const char* ph = hr < 5 ? "night" : hr < 7 ? "early morning" : hr < 10 ? "morning rush" : hr < 16 ? "midday" : hr < 19.5f ? "evening rush" : "night";
@@ -850,8 +851,8 @@ int main(int argc, char** argv) {
 
             // transport: play/pause + joined speed control
             { sf::FloatRect r(x, y, 40, 30); bool hv = hovered(r, false);
-              frame(x, y, 40, 30, paused ? AMBER : hv ? sf::Color(120, 112, 96) : LINE, paused ? sf::Color(60, 44, 10) : BASE);
-              sf::Color ic = paused ? AMBER : INK;
+              frame(x, y, 40, 30, paused ? ACCENT : hv ? MUTE : LINE, paused ? ACCENTSOFT : BASE);
+              sf::Color ic = paused ? ACCENT : INK;
               if (paused) { sf::CircleShape tri(7, 3); tri.setOrigin(7, 7); tri.setRotation(90); tri.setPosition(x + 21, y + 15); tri.setFillColor(ic); win.draw(tri); }
               else { fill(x + 14, y + 8, 4, 14, ic); fill(x + 22, y + 8, 4, 14, ic); }
               reg(false, r, [&] { paused = !paused; });
@@ -863,8 +864,8 @@ int main(int argc, char** argv) {
             { const char* names[3] = {"Route", "Traffic", "Stats"}; float tw = cw / 3;
               for (int i = 0; i < 3; i++) {
                   sf::FloatRect r(x + i * tw, y, tw, 32); bool on = tab == i, hv = hovered(r, false);
-                  textC(names[i], x + i * tw + tw / 2, y + 7, 14, on ? INK : hv ? sf::Color(214, 210, 200) : MUTE, on ? Bold : Body);
-                  if (on) fill(x + i * tw + 8, y + 31, tw - 16, 3, AMBER);
+                  textC(names[i], x + i * tw + tw / 2, y + 7, 14, on ? INK : hv ? BODYTXT : MUTE, on ? Bold : Body);
+                  if (on) fill(x + i * tw + 8, y + 31, tw - 16, 3, ACCENT);
                   reg(false, r, [&tab, i] { tab = i; });
               }
               fill(x, y + 33, cw, 1, LINE); y += 48; }
@@ -879,34 +880,34 @@ int main(int argc, char** argv) {
                 for (int i = 0; i < ALGO_COUNT; i++) {
                     Algo a = (Algo)i; bool on = world.algo == a; float rh = 56;
                     sf::FloatRect r(x - 6, y, cw + 12, rh); bool hv = hovered(r, false);
-                    if (on) { fill(x - 6, y, cw + 12, rh, SURF); fill(x - 6, y, 3, rh, AMBER); } else if (hv) fill(x - 6, y, cw + 12, rh, sf::Color(28, 28, 28));
-                    ring(x + 10, y + 14, 6, 1.5f, on ? AMBER : FAINT, 20); if (on) drawDisc(x + 10, y + 14, 3, AMBER);
-                    text(names[i], x + 26, y + 6, 14, on ? INK : sf::Color(214, 210, 200), on ? Bold : Body);
+                    if (on) { fill(x - 6, y, cw + 12, rh, ACCENTSOFT); fill(x - 6, y, 3, rh, ACCENT); } else if (hv) fill(x - 6, y, cw + 12, rh, HOVBG);
+                    ring(x + 10, y + 14, 6, 1.5f, on ? ACCENT : FAINT, 20); if (on) drawDisc(x + 10, y + 14, 3, ACCENT);
+                    text(names[i], x + 26, y + 6, 14, on ? INK : BODYTXT, on ? Bold : Body);
                     auto it = world.algoStats.find(i); bool has = it != world.algoStats.end() && it->second.routes;
                     float bx = x + 26 + 46, bwMax = cw - 26 - 46 - 54;
                     for (int m = 0; m < 2; m++) {
                         float ly = y + 26 + m * 15; text(m ? "trip" : "search", x + 26, ly - 1, 11, MUTE);
-                        fill(bx, ly + 5, bwMax, 3, sf::Color(48, 46, 43));
+                        fill(bx, ly + 5, bwMax, 3, LINE);
                         double v = 0; bool ok = false; std::string label = "-";
                         if (has) { const AlgoStat& s = it->second;
                             if (m == 0) { v = (double)s.expandedSum / s.routes / maxExp; ok = true; std::snprintf(buf, sizeof buf, "%.1f", (double)s.expandedSum / s.routes); label = buf; }
                             else if (s.trips) { v = s.tripSum / s.trips / maxTrip; ok = true; std::snprintf(buf, sizeof buf, "%.0fs", s.tripSum / s.trips); label = buf; } }
-                        if (ok) fill(bx, ly + 5, (float)(bwMax * v), 3, on ? AMBER : sf::Color(150, 144, 133));
+                        if (ok) fill(bx, ly + 5, (float)(bwMax * v), 3, on ? ACCENT : MUTE);
                         textR(label, x + cw, ly - 1, 11, ok ? INK : FAINT, Mono);
                     }
                     reg(false, r, [&world, a] { world.setAlgo(a); });
                     y += rh + 2;
                 }
                 y += 4;
-                for (auto& ln : wrap(algoBlurb(world.algo), 42)) { text(ln, x, y, 13, sf::Color(214, 210, 200)); y += 19; }
-                text("bars: nodes expanded per plan / average trip", x, y + 2, 10, FAINT); y += 24;
+                for (auto& ln : wrap(algoBlurb(world.algo), 42)) { text(ln, x, y, 13, BODYTXT); y += 19; }
+                text("bars: nodes expanded per plan / average trip", x, y + 2, 10, MUTE); y += 24;
 
                 heading("Selected car", y, x, cw);
                 if (selCar) {
-                    float ch = 156; fill(x - 6, y, cw + 12, ch, SURF);
+                    float ch = 156; frame(x - 6, y, cw + 12, ch, LINE, SURF);
                     float cx = x + 6, cy = y + 10;
-                    sf::Color pc = hsl(selCar->pathHue, .95f, .5f), bc(selCar->r, selCar->g, selCar->b);
-                    fill(cx, cy + 1, 22, 12, bc); fill(cx + 2, cy + 3, 5, 8, sf::Color(20, 24, 34, 200)); fill(cx + 10, cy + 3, 6, 8, sf::Color(20, 24, 34, 200));
+                    sf::Color pc = hsl(selCar->pathHue, .74f, .42f), bc(selCar->r, selCar->g, selCar->b);
+                    fill(cx, cy + 1, 22, 12, bc); fill(cx + 2, cy + 3, 5, 8, sf::Color(15, 23, 42, 180)); fill(cx + 10, cy + 3, 6, 8, sf::Color(15, 23, 42, 180));
                     std::snprintf(buf, sizeof buf, "Car %d", selCar->id); text(buf, cx + 32, cy - 1, 14, INK, Bold);
                     // route glyph: ring -- line -- diamond, in the route colour
                     float gx0 = x + cw - 92, gy = cy + 7; ring(gx0 + 4, gy, 3.5f, 1.4f, pc, 16); vline(gx0 + 9, gy, gx0 + 74, gy, 2.f, pc);
@@ -975,19 +976,19 @@ int main(int argc, char** argv) {
                 y += 3 * 66 + 12;
 
                 heading("Average speed", y, x, cw);
-                float chH = 96; fill(x, y, cw, chH, SURF);
-                for (int g = 1; g < 4; g++) fill(x, y + chH * g / 4, cw, 1, sf::Color(44, 42, 39));
+                float chH = 96; frame(x, y, cw, chH, LINE, SURF);
+                for (int g = 1; g < 4; g++) fill(x + 1, y + chH * g / 4, cw - 2, 1, LINE);
                 if (world.hist.size() > 1) {
                     sf::VertexArray area(sf::TriangleStrip), ln(sf::LineStrip); bool any = false;
                     for (size_t i = 0; i < world.hist.size(); i++) {
                         if (world.hist[i].kmh < 0) continue; any = true;
                         float px = x + (float)i / 159.f * cw, py = y + chH - world.hist[i].kmh / (VMAX * 3.6f) * chH * .95f;
-                        area.append(sf::Vertex({px, py}, sf::Color(255, 184, 48, 60))); area.append(sf::Vertex({px, y + chH}, sf::Color(255, 184, 48, 6)));
-                        ln.append(sf::Vertex({px, py}, AMBER));
+                        area.append(sf::Vertex({px, py}, sf::Color(37, 88, 184, 48))); area.append(sf::Vertex({px, y + chH}, sf::Color(37, 88, 184, 6)));
+                        ln.append(sf::Vertex({px, py}, ACCENT));
                     }
                     if (any) { win.draw(area); win.draw(ln); }
                 }
-                text("50", x + 4, y + 2, 10, FAINT, Mono); text("0", x + 4, y + chH - 14, 10, FAINT, Mono);
+                text("50", x + 4, y + 2, 10, MUTE, Mono); text("0", x + 4, y + chH - 14, 10, MUTE, Mono);
                 y += chH + 22;
 
                 heading("Signal strategy, finished trips", y, x, cw);
@@ -996,8 +997,8 @@ int main(int argc, char** argv) {
                     const char* nm = kvp.first == 0 ? "Fixed timing" : kvp.first == 1 ? "Adaptive" : "Mixed";
                     text(nm, x, y, 13, INK);
                     std::snprintf(buf, sizeof buf, "%d", kvp.second.n); textR(buf, x + cw - 80, y, 13, MUTE, Mono);
-                    std::snprintf(buf, sizeof buf, "%.1fs", kvp.second.sum / kvp.second.n); textR(buf, x + cw, y, 13, AMBER, MonoB);
-                    fill(x, y + 24, cw, 1, sf::Color(44, 42, 39)); y += 30;
+                    std::snprintf(buf, sizeof buf, "%.1fs", kvp.second.sum / kvp.second.n); textR(buf, x + cw, y, 13, ACCENT, MonoB);
+                    fill(x, y + 24, cw, 1, LINE); y += 30;
                 }
                 y += 10;
             }

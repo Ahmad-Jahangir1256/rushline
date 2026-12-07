@@ -128,13 +128,13 @@ def make_tree(i):
     for _ in range(16):
         ang = rnd.uniform(0, 2 * math.pi); rad = rnd.uniform(0, N * .22)
         blobs.append((N / 2 + math.cos(ang) * rad, N / 2 + math.sin(ang) * rad, rnd.uniform(N * .13, N * .2)))
-    for layer, (col, shrink, off) in enumerate([((22, 70, 40), 1.12, 6), ((36, 100, 52), 1.0, 0), ((58, 135, 68), .78, -10), ((92, 168, 88), .5, -18)]):
+    for layer, (col, shrink, off) in enumerate([((54, 108, 72), 1.12, 6), ((74, 138, 92), 1.0, 0), ((104, 166, 114), .78, -10), ((138, 194, 140), .5, -18)]):
         for x, y, r in blobs:
             r2 = r * shrink
             d.ellipse([x - r2 + off, y - r2 + off, x + r2 + off, y + r2 + off], fill=col + (255,))
-    for _ in range(30):
+    for _ in range(28):
         x, y = rnd.uniform(N * .25, N * .7), rnd.uniform(N * .2, N * .65)
-        d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(150, 205, 110, 200))
+        d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(178, 220, 170, 180))
     save(im, f'tree_{i}.png', (160, 160))
 
 
@@ -208,16 +208,19 @@ def tileable_dots(im, n, size, colors, rmin, rmax, seed):
 
 def make_tiles():
     S = 256
-    a = Image.blend(tile_noise(S, (50, 55, 68), 22, 0, 1), tile_noise(S, (50, 55, 68), 60, 7, 2), .55).convert('RGBA')
-    tileable_dots(a, 700, S, [(255, 255, 255, 22), (0, 0, 0, 40), (120, 125, 140, 40)], .6, 1.6, 3)
+    # Daylight architectural asphalt: cool medium slate so light/colored routes and cars pop cleanly
+    a = Image.blend(tile_noise(S, (92, 101, 116), 14, 0, 1), tile_noise(S, (92, 101, 116), 40, 7, 2), .55).convert('RGBA')
+    tileable_dots(a, 650, S, [(255, 255, 255, 16), (30, 41, 59, 24), (148, 163, 184, 28)], .6, 1.5, 3)
     save(a, 'tile_asphalt.png')
-    g = Image.blend(tile_noise(S, (30, 70, 44), 18, 0, 4), tile_noise(S, (30, 70, 44), 50, 8, 5), .5).convert('RGBA')
-    tileable_dots(g, 1100, S, [(60, 120, 64, 150), (18, 50, 30, 150), (90, 150, 80, 110)], 1.0, 2.4, 6)
+    # Fresh sage park turf (light daylight green, desaturated)
+    g = Image.blend(tile_noise(S, (186, 214, 188), 12, 0, 4), tile_noise(S, (186, 214, 188), 32, 8, 5), .5).convert('RGBA')
+    tileable_dots(g, 900, S, [(154, 190, 158, 130), (206, 228, 206, 120), (132, 172, 138, 90)], 1.0, 2.2, 6)
     save(g, 'tile_grass.png')
-    p = Image.blend(tile_noise(S, (62, 68, 82), 16, 0, 7), tile_noise(S, (62, 68, 82), 40, 9, 8), .4).convert('RGBA')
+    # Light architectural concrete pavement with crisp cool-slate paver lines
+    p = Image.blend(tile_noise(S, (226, 232, 238), 10, 0, 7), tile_noise(S, (226, 232, 238), 24, 9, 8), .4).convert('RGBA')
     d = ImageDraw.Draw(p, 'RGBA')
     for k in range(0, S, 64):
-        d.line([(k, 0), (k, S)], fill=(30, 34, 44, 150), width=2); d.line([(0, k), (S, k)], fill=(30, 34, 44, 150), width=2)
+        d.line([(k, 0), (k, S)], fill=(196, 205, 216, 160), width=2); d.line([(0, k), (S, k)], fill=(196, 205, 216, 160), width=2)
     save(p, 'tile_pavement.png')
 
 
@@ -225,9 +228,9 @@ def make_tiles():
 def make_signal(name, col):
     N = 48 * K
     im = Image.new('RGBA', (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([8, 8, N - 8, N - 8], 30, fill=(22, 24, 30, 255), outline=(78, 84, 100, 255), width=8)
-    d.ellipse([N / 2 - 58, N / 2 - 58, N / 2 + 58, N / 2 + 58], fill=tuple(int(c * .85) for c in col) + (255,))
-    d.ellipse([N / 2 - 34, N / 2 - 38, N / 2 + 10, N / 2 - 4], fill=(255, 255, 255, 130))
+    d.rounded_rectangle([8, 8, N - 8, N - 8], 30, fill=(248, 250, 252, 255), outline=(100, 116, 139, 255), width=8)
+    d.ellipse([N / 2 - 56, N / 2 - 56, N / 2 + 56, N / 2 + 56], fill=col + (255,))
+    d.ellipse([N / 2 - 32, N / 2 - 36, N / 2 + 10, N / 2 - 6], fill=(255, 255, 255, 110))
     save(im, f'signal_{name}.png', (48, 48))
 
 
@@ -250,10 +253,10 @@ def make_barrier():
 def make_icon(sedan):
     N = 128
     bg = Image.new('RGBA', (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(bg)
-    d.rounded_rectangle([0, 0, N - 1, N - 1], 26, fill=(21, 27, 40, 255))
-    d.line([(0, N * .5), (N, N * .5)], fill=(255, 196, 60, 255), width=3)
+    d.rounded_rectangle([0, 0, N - 1, N - 1], 26, fill=(244, 246, 248, 255), outline=(203, 213, 225, 255), width=3)
+    d.line([(0, N * .5), (N, N * .5)], fill=(37, 88, 184, 255), width=4)
     under, body, over = sedan
-    car = Image.alpha_composite(Image.alpha_composite(under, tint(body, (76, 201, 240))), over).resize((112, 50), Image.LANCZOS)
+    car = Image.alpha_composite(Image.alpha_composite(under, tint(body, (37, 88, 184))), over).resize((112, 50), Image.LANCZOS)
     bg.alpha_composite(car, (8, 39))
     save(bg, 'icon.png', (64, 64))
 
@@ -269,7 +272,7 @@ if __name__ == '__main__':
     for i in range(4):
         make_roof(i)
     make_tiles()
-    make_signal('red', (239, 71, 111)); make_signal('yellow', (255, 183, 3)); make_signal('green', (82, 210, 115))
+    make_signal('red', (208, 42, 66)); make_signal('yellow', (217, 130, 12)); make_signal('green', (26, 148, 76))
     make_barrier()
     make_icon(sedan)
     print('assets written to', os.path.abspath(OUT))
